@@ -17,12 +17,14 @@ Read `CONSTRAINTS.md` before writing code. Do not weaken it to make a change pas
 - `make check-fast`: floor guard, secrets, gofmt, go vet. Runs automatically after every edit (hook in `.claude/settings.json`).
 - `make check-task`: check-fast, then `go build`, tests and changed-line coverage. Run it before calling a task done; a failure means the task isn't done.
 - `make check-full`: check-task, then security scans and the Docker image build. Runs in CI (`.github/workflows/constraints.yml`).
-- `make hooks`: run once per clone. Installs the pre-push hook that runs `make check-task`; CI can't block merges on this repo (private repo, free plan), so this hook is the merge gate. Never push with `--no-verify`.
+- `make hooks`: run once per clone. Installs the pre-push hook that runs `make check-task`, so a failing change never leaves your machine. Never push with `--no-verify`.
 - When CI fails, read only the failing step with `gh run view <run-id> --log-failed`, reproduce it locally with the matching `make` target, fix the code, and never weaken the check.
 
 There's no build or run command yet. Whoever scaffolds the Go module or the web UI adds them here in the same change.
 
 ## Working rules
+
+How work ships: `docs/agents/shipping.md`.
 
 - **Issue before code.** Every change starts from a GitHub issue (see Issue tracker below) and references it in the commit and PR.
 - **Test-first.** Write features and fixes red-green-refactor: a failing test first, then the code that passes it.
