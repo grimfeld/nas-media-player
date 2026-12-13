@@ -1,0 +1,5 @@
+# Paths exempt from the floor guard's pattern checks (suppressions, stubs, skips).
+# CONSTRAINTS.md threshold and exception checks still apply to every path.
+# Adding a line here is itself a change reviewers should question.
+scripts/floor-guard.mjs
+CONSTRAINTS.md

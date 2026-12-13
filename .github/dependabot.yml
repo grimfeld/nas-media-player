@@ -1,0 +1,10 @@
+# Weekly update PRs. Each one runs the constraints workflow like any other PR.
+# Whoever scaffolds the Go module, the web UI or the Dockerfile adds its ecosystem
+# here (gomod, npm, docker) in the same change.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

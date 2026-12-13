@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks a push that fails the task-end checks. Stands in for branch protection,
+# which this private repo can't use on GitHub's free plan. Installed by `make hooks`.
+# Do not bypass with --no-verify: fix the change instead.
+echo "pre-push: running make check-task" >&2
+exec make -s check-task
