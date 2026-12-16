@@ -19,6 +19,7 @@ Read `CONSTRAINTS.md` before writing code. Do not weaken it to make a change pas
 - `make check-full`: check-task, then security scans and the Docker image build. Runs in CI (`.github/workflows/constraints.yml`).
 - `make build`: builds the server binary to `bin/server`.
 - `make run`: runs the server on `NMP_ADDR` (default `:8080`); check it with `curl localhost:8080/healthz`.
+- `docker build -t nas-media-player .`, then `docker run --rm -p 8080:8080 nas-media-player`: builds and runs the container image (static binary on distroless, running as non-root).
 - `make hooks`: run once per clone. Installs the pre-push hook that runs `make check-task`, so a failing change never leaves your machine. Never push with `--no-verify`.
 - When CI fails, read only the failing step with `gh run view <run-id> --log-failed`, reproduce it locally with the matching `make` target, fix the code, and never weaken the check.
 
