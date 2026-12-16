@@ -15,7 +15,15 @@ HAS_DOCKERFILE := $(wildcard Dockerfile)
 # osv-scanner exits 128 when it finds no manifests, so only run it once one exists.
 HAS_MANIFEST := $(wildcard go.mod package-lock.json pnpm-lock.yaml yarn.lock web/package-lock.json web/pnpm-lock.yaml)
 
-.PHONY: hooks check-fast check-task check-full check-security floor secrets go-fast go-build go-test vulns sast image
+.PHONY: build run hooks check-fast check-task check-full check-security floor secrets go-fast go-build go-test vulns sast image
+
+# Build the server binary into bin/.
+build:
+	CGO_ENABLED=0 go build -o bin/server ./cmd/server
+
+# Run the server (listens on NMP_ADDR, default :8080).
+run:
+	go run ./cmd/server
 
 # Once per clone: run the versioned git hooks (pre-push runs check-task).
 hooks:
