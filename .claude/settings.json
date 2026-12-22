@@ -29,11 +29,11 @@
     "grimfeld": {
       "source": {
         "source": "github",
-        "repo": "grimfeld/skills"
+        "repo": "grimfeld/swe-factory"
       }
     }
   },
   "enabledPlugins": {
-    "ship@grimfeld": true
+    "swe-factory@grimfeld": true
   }
 }
