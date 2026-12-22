@@ -54,7 +54,7 @@ These have no URL to run against yet. The change that first serves the web UI in
 
 | Metric | Today | Direction |
 |--------|-------|-----------|
-| Project coverage | no code yet | record the first value, then must not fall |
+| Project coverage | 86.4% (2026-12-16, #3) | record the first value, then must not fall |
 
 ## Exceptions
 
